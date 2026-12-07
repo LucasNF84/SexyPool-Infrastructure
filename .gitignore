@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+*.log
+nginx/logs/
+
+# Ajustes propios de cada servidor (límites, puertos cerrados): viven solo en esa máquina
+docker-compose.override.yml

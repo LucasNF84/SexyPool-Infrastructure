@@ -1,0 +1,21 @@
+{
+  "identities": [
+    {
+      "name": "anonymous",
+      "actions": ["Read:sexypool-public"]
+    },
+    {
+      "name": "sexypool-app",
+      "credentials": [{ "accessKey": "sexypool-app", "secretKey": "sexypool-app-secret-dev" }],
+      "actions": [
+        "Admin:sexypool-public", "Read:sexypool-public", "Write:sexypool-public", "List:sexypool-public",
+        "Admin:sexypool-content", "Read:sexypool-content", "Write:sexypool-content", "List:sexypool-content"
+      ]
+    },
+    {
+      "name": "sexypool-kyc",
+      "credentials": [{ "accessKey": "sexypool-kyc", "secretKey": "sexypool-kyc-secret-dev" }],
+      "actions": ["Admin:sexypool-kyc", "Read:sexypool-kyc", "Write:sexypool-kyc", "List:sexypool-kyc"]
+    }
+  ]
+}
