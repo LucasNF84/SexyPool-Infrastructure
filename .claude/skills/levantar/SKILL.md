@@ -12,9 +12,15 @@ Son tres repos, uno al lado del otro:
 | `SexyPool-Infrastructure` | Base (`sexypool-db`, PostgreSQL, :5433) y storage (`sexypool-storage`, SeaweedFS con API S3, :8333) | — |
 | `SexyPool-Backend` | API (Node + Express) | http://localhost:3000/api |
 | `SexyPool-Frontend` | Sitio + proxy de `/api` a la API | **http://localhost:5173** ← la que se abre |
+| `SexyPool-NotificationService` | Notificaciones: campana, emails y push (NestJS, esquema `notifier`, colas en Redis) | http://localhost:3200/api/v1 |
 
 La API no arranca sin la base y el storage. El sitio arranca solo, pero sin la API no muestra nada (ni las reglas de
 negocio: vienen de `/api/config.js`).
+
+El notificador también es opcional: sin él el sitio funciona, la campana responde 503 y los avisos esperan en
+`notification_outbox` hasta que arranque (`npm install && npm run dev` en SexyPool-NotificationService). Los emails no
+salen a internet: se ven en Mailpit, **http://localhost:8025**. Infrastructure levanta Redis (:6381) y Mailpit con
+el mismo `docker compose up -d`.
 
 ## Pasos (desarrollo)
 
@@ -68,6 +74,8 @@ documentos KYC por `/api/admin/creators/:id/kyc`). Creadoras y admin piden 2FA: 
 | `container name "/sexypool-db" is already in use` | Hay contenedores de otro proyecto de Compose con ese nombre. `docker rm -f sexypool-db sexypool-storage` (los datos están en los volúmenes, no se pierden) y volver a levantar. |
 | Puerto 3000 o 5173 ocupado | Ya hay uno corriendo: usarlo, o levantar otro con `PORT=…` (y en el front `API_URL`). |
 | No se ven las portadas o el contenido | Abrir en el navegador la URL de la imagen (`http://localhost:8333/sexypool-public/…`). Si da 404, el archivo no está en el storage: datos viejos → `npm run storage:import`, o `npm run seed`. Con la API en Docker, `S3_PUBLIC_URL` tiene que ser una dirección que vea el navegador (por defecto `http://localhost:8333`). |
+| La campana dice "Las notificaciones no están disponibles" | El notificador no está corriendo (:3200). Levantarlo; los avisos pendientes salen solos. |
+| No llegan emails | Mirar Mailpit (http://localhost:8025) y `GET /api/v1/admin/deliveries` del notificador (columna `reason`). Si dice `channel_not_configured`, falta `SMTP_HOST`. |
 | Archivo queda en "processing" | La cola corre en el mismo proceso de la API: mirar su consola (`No se pudo procesar…`). Al reiniciarla se retoman los pendientes. |
 | La subida de un archivo falla en el navegador | El navegador sube directo a `localhost:8333`: el storage tiene que estar levantado. Volver a elegir el mismo archivo retoma desde donde quedó. |
 | Contenido del pool da 404 | `/api/media/:id` devuelve 404 si el usuario no tiene acceso al pool (es intencional). Probar con la creadora dueña. |

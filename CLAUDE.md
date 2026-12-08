@@ -1,7 +1,8 @@
 # SexyPool - Infrastructure
 
-Servicios compartidos en Docker: PostgreSQL (`sexypool-db`, :5433), storage S3 SeaweedFS (`sexypool-storage`, :8333) y
-gateway nginx (`sexypool-gateway`, :8080, solo con `--profile gateway`). Red `sexypool-network`, la crea este compose.
+Servicios compartidos en Docker: PostgreSQL (`sexypool-db`, :5433), storage S3 SeaweedFS (`sexypool-storage`, :8333),
+Redis (`sexypool-redis`, :6381, colas BullMQ del notificador), Mailpit (`sexypool-mailpit`, SMTP :1025, bandeja
+http://localhost:8025; solo desarrollo) y gateway nginx (`sexypool-gateway`, :8080, solo con `--profile gateway`). Red `sexypool-network`, la crea este compose.
 Las apps están en los repos hermanos `../SexyPool-Backend` (API) y `../SexyPool-Frontend` (sitio). Cómo levantar todo:
 skill `levantar` (`.claude/skills/levantar/SKILL.md`).
 
